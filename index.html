@@ -41,7 +41,7 @@
 <script>
 // Title, instructor, date and photo come from the workshop page, so one edit there updates both
 // If anything fails, the words and photo written above stay as they are
-fetch('/workshop/content.txt', {cache: 'no-cache'}).then(function (r) {
+fetch('https://zakfoster921.github.io/workshop/content.txt', {cache: 'no-cache'}).then(function (r) {
   if (!r.ok) throw new Error(r.status);
   return r.text();
 }).then(function (text) {
@@ -67,7 +67,7 @@ fetch('/workshop/content.txt', {cache: 'no-cache'}).then(function (r) {
     img.src = photo.src;
     img.alt = title + ' workshop details';
   };
-  photo.src = '/workshop/images/hero.jpg';
+  photo.src = 'https://zakfoster921.github.io/workshop/images/hero.jpg';
 }).catch(function () {});
 </script>
 </body>
