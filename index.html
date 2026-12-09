@@ -10,6 +10,25 @@
 <meta property="og:image" content="https://zakfoster921.github.io/links/images/about.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
 <style>body{margin:0}a{color:#1D4E5C}a:hover{color:#0E2A33}</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="96100c1d-d827-427f-9bec-80c50d7b3877"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    var img = a.querySelector('img'), first = a.querySelector('span');
+    var name = a.getAttribute('aria-label');
+    if (!name) {
+      var el = first || a;
+      if (first && first.querySelector('span')) el = first;
+      name = el.textContent.replace(/NEW!|→/g, '').replace(/\s+/g, ' ').trim();
+    }
+    if (!name && img) name = /book/i.test(img.alt) ? 'Book photo' : img.alt;
+    var url = a.getAttribute('href');
+    if (/\/nook-main/.test(url) && /Sew with us/.test(name)) name = 'Top arrow: NOOK';
+    if (/github\.io\/workshop/.test(url)) name = img ? 'Workshop image' : 'Workshop button';
+    a.setAttribute('data-umami-event', (name || url).slice(0, 50));
+  });
+});
+</script>
 </head>
 <body>
 <main style="font-family:'Space Grotesk',sans-serif;color:#18282C;background:#F2EDE4;min-height:100vh;overflow-x:hidden;overflow-wrap:break-word"><div style="max-width:520px;margin:0 auto;padding:20px 20px 56px;display:flex;flex-direction:column;gap:32px">
